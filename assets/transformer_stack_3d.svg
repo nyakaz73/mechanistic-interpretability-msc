@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 900" width="980" height="900">
+  <defs>
+    <linearGradient id="frontFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="topFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="embFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="outFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <linearGradient id="streamGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="5" dy="7" stdDeviation="4" flood-color="#020617" flood-opacity="0.25"/>
+    </filter>
+    <marker id="upArr" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,10 L5,0 L10,10 z" fill="#ffffff"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="900" fill="#f1f5f9"/>
+
+  <text x="490" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">
+    Residual stream through DistilBERT (upright stack)
+  </text>
+
+  <!-- Subtitle in clear header band (not under OUTPUT) -->
+  <rect x="60" y="40" width="860" height="28" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="490" y="59" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">
+    Flow goes UP: Embeddings -&gt; Layers 0..5 -&gt; Output. At every layer: residual = residual + Attention + MLP
+  </text>
+
+  <ellipse cx="390" cy="842" rx="270" ry="26" fill="#cbd5e1" opacity="0.5"/>
+
+  <!-- shift stack down so header stays free -->
+  <g transform="translate(0,40)">
+
+  <!-- ========== OUTPUT BLOCK (top) ========== -->
+  <g filter="url(#shadow)">
+    <polygon points="292,72 334,52 554,52 512,72" fill="#fecdd3" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="512,72 554,52 554,118 512,138" fill="#be123c" stroke="#0f172a" stroke-width="2"/>
+    <rect x="292" y="72" width="220" height="66" fill="url(#outFront)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="308" y="88" width="188" height="36" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="402" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">OUTPUT block</text>
+    <text x="580" y="100" font-size="11" fill="#881337" font-family="Helvetica,Arial,sans-serif">final hidden states</text>
+    <text x="580" y="116" font-size="11" fill="#881337" font-family="Helvetica,Arial,sans-serif">[batch, seq, 768]</text>
+  </g>
+
+  <!-- ========== LAYERS 5 to 0 ========== -->
+  <!-- Layer 5 -->
+  <g filter="url(#shadow)">
+    <polygon points="292,158 334,138 554,138 512,158" fill="url(#topFace)" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="512,158 554,138 554,214 512,234" fill="url(#rightFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="292" y="158" width="220" height="76" fill="url(#frontFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="312" y="174" width="110" height="32" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="367" y="196" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Layer 5</text>
+    <!-- Attn + MLP with plus -->
+    <rect x="560" y="162" width="58" height="26" rx="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="589" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Attn</text>
+    <circle cx="640" cy="175" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="640" y="180" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <rect x="658" y="162" width="58" height="26" rx="5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="687" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MLP</text>
+    <text x="640" y="210" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">x = x + Attn + MLP</text>
+  </g>
+
+  <!-- Layer 4 -->
+  <g filter="url(#shadow)">
+    <polygon points="292,252 334,232 554,232 512,252" fill="url(#topFace)" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="512,252 554,232 554,308 512,328" fill="url(#rightFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="292" y="252" width="220" height="76" fill="url(#frontFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="312" y="268" width="110" height="32" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="367" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Layer 4</text>
+    <rect x="560" y="256" width="58" height="26" rx="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="589" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Attn</text>
+    <circle cx="640" cy="269" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="640" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <rect x="658" y="256" width="58" height="26" rx="5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="687" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MLP</text>
+    <text x="640" y="304" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">x = x + Attn + MLP</text>
+  </g>
+
+  <!-- Layer 3 -->
+  <g filter="url(#shadow)">
+    <polygon points="292,346 334,326 554,326 512,346" fill="url(#topFace)" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="512,346 554,326 554,402 512,422" fill="url(#rightFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="292" y="346" width="220" height="76" fill="url(#frontFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="312" y="362" width="110" height="32" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="367" y="384" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Layer 3</text>
+    <rect x="560" y="350" width="58" height="26" rx="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="589" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Attn</text>
+    <circle cx="640" cy="363" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="640" y="368" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <rect x="658" y="350" width="58" height="26" rx="5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="687" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MLP</text>
+    <text x="640" y="398" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">x = x + Attn + MLP</text>
+  </g>
+
+  <!-- Layer 2 -->
+  <g filter="url(#shadow)">
+    <polygon points="292,440 334,420 554,420 512,440" fill="url(#topFace)" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="512,440 554,420 554,496 512,516" fill="url(#rightFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="292" y="440" width="220" height="76" fill="url(#frontFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="312" y="456" width="110" height="32" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="367" y="478" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Layer 2</text>
+    <rect x="560" y="444" width="58" height="26" rx="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="589" y="462" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Attn</text>
+    <circle cx="640" cy="457" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="640" y="462" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <rect x="658" y="444" width="58" height="26" rx="5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="687" y="462" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MLP</text>
+    <text x="640" y="492" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">x = x + Attn + MLP</text>
+  </g>
+
+  <!-- Layer 1 -->
+  <g filter="url(#shadow)">
+    <polygon points="292,534 334,514 554,514 512,534" fill="url(#topFace)" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="512,534 554,514 554,590 512,610" fill="url(#rightFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="292" y="534" width="220" height="76" fill="url(#frontFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="312" y="550" width="110" height="32" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="367" y="572" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Layer 1</text>
+    <rect x="560" y="538" width="58" height="26" rx="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="589" y="556" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Attn</text>
+    <circle cx="640" cy="551" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="640" y="556" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <rect x="658" y="538" width="58" height="26" rx="5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="687" y="556" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MLP</text>
+    <text x="640" y="586" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">x = x + Attn + MLP</text>
+  </g>
+
+  <!-- Layer 0 -->
+  <g filter="url(#shadow)">
+    <polygon points="292,628 334,608 554,608 512,628" fill="url(#topFace)" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="512,628 554,608 554,684 512,704" fill="url(#rightFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="292" y="628" width="220" height="76" fill="url(#frontFace)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="312" y="644" width="110" height="32" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="367" y="666" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Layer 0</text>
+    <rect x="560" y="632" width="58" height="26" rx="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="589" y="650" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Attn</text>
+    <circle cx="640" cy="645" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="640" y="650" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <rect x="658" y="632" width="58" height="26" rx="5" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="687" y="650" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MLP</text>
+    <text x="640" y="680" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">x = x + Attn + MLP</text>
+  </g>
+
+  <!-- ========== EMBEDDINGS / INPUT BLOCK (bottom) ========== -->
+  <g filter="url(#shadow)">
+    <polygon points="292,724 334,704 554,704 512,724" fill="#ddd6fe" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="512,724 554,704 554,770 512,790" fill="#5b21b6" stroke="#0f172a" stroke-width="2"/>
+    <rect x="292" y="724" width="220" height="66" fill="url(#embFront)" stroke="#0f172a" stroke-width="2"/>
+    <rect x="308" y="740" width="188" height="36" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="402" y="764" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">EMBEDDINGS</text>
+    <text x="580" y="748" font-size="11" fill="#4c1d95" font-family="Helvetica,Arial,sans-serif">token + position</text>
+    <text x="580" y="764" font-size="11" fill="#4c1d95" font-family="Helvetica,Arial,sans-serif">vectors [768]</text>
+  </g>
+
+  <!-- ========== RESIDUAL STREAM (center-right of blocks, UPWARD) ========== -->
+  <g>
+    <rect x="452" y="80" width="28" height="700" rx="14" fill="#38bdf8" opacity="0.22"/>
+    <rect x="457" y="90" width="18" height="680" rx="9" fill="url(#streamGrad)" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="462" y="100" width="5" height="660" rx="2" fill="#e0f2fe" opacity="0.75"/>
+
+    <!-- explicit UP arrows along stream (tip = smaller y) -->
+    <polygon points="466,742 476,760 456,760" fill="#ffffff"/>
+    <polygon points="466,652 476,670 456,670" fill="#ffffff"/>
+    <polygon points="466,558 476,576 456,576" fill="#ffffff"/>
+    <polygon points="466,464 476,482 456,482" fill="#ffffff"/>
+    <polygon points="466,370 476,388 456,388" fill="#ffffff"/>
+    <polygon points="466,276 476,294 456,294" fill="#ffffff"/>
+    <polygon points="466,182 476,200 456,200" fill="#ffffff"/>
+    <polygon points="466,112 476,130 456,130" fill="#ffffff"/>
+    <!-- large tip into OUTPUT -->
+    <polygon points="466,88 484,112 448,112" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Plus signs ON the residual stream where Attn+MLP are added into it -->
+  <g>
+    <circle cx="466" cy="196" r="13" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="466" y="201" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <circle cx="466" cy="290" r="13" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="466" y="295" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <circle cx="466" cy="384" r="13" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="466" y="389" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <circle cx="466" cy="478" r="13" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="466" y="483" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <circle cx="466" cy="572" r="13" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="466" y="577" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <circle cx="466" cy="666" r="13" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="466" y="671" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+  </g>
+
+  <!-- Connector lines from Attn+MLP groups into residual + marks -->
+  <g stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4 3" fill="none">
+    <path d="M560,175 L479,196"/>
+    <path d="M560,269 L479,290"/>
+    <path d="M560,363 L479,384"/>
+    <path d="M560,457 L479,478"/>
+    <path d="M560,551 L479,572"/>
+    <path d="M560,645 L479,666"/>
+  </g>
+
+  <!-- Left callout for residual -->
+  <rect x="40" y="380" width="150" height="72" rx="10" fill="#0f172a"/>
+  <text x="115" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">Residual stream</text>
+  <text x="115" y="428" text-anchor="middle" font-size="12" fill="#7dd3fc" font-family="Helvetica,Arial,sans-serif">flows UPWARD</text>
+  <text x="115" y="444" text-anchor="middle" font-size="11" fill="#cbd5e1" font-family="Helvetica,Arial,sans-serif">embeddings -&gt; output</text>
+  <line x1="190" y1="416" x2="457" y2="416" stroke="#0f172a" stroke-width="3"/>
+
+  <!-- Legend -->
+  <g transform="translate(760,300)">
+    <rect x="0" y="0" width="200" height="230" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <text x="14" y="26" font-size="14" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Legend</text>
+
+    <rect x="14" y="42" width="22" height="16" rx="3" fill="#7c3aed" stroke="#0f172a"/>
+    <text x="44" y="55" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Embeddings</text>
+
+    <rect x="14" y="68" width="22" height="16" rx="3" fill="#2563eb" stroke="#0f172a"/>
+    <text x="44" y="81" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Transformer layer</text>
+
+    <rect x="14" y="94" width="22" height="16" rx="3" fill="#e11d48" stroke="#0f172a"/>
+    <text x="44" y="107" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Output block</text>
+
+    <rect x="14" y="120" width="22" height="16" rx="3" fill="#fbbf24" stroke="#0f172a"/>
+    <text x="44" y="133" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Attention</text>
+
+    <rect x="14" y="146" width="22" height="16" rx="3" fill="#34d399" stroke="#0f172a"/>
+    <text x="44" y="159" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MLP</text>
+
+    <circle cx="25" cy="182" r="9" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+    <text x="25" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">+</text>
+    <text x="44" y="186" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">add into residual</text>
+
+    <rect x="14" y="200" width="10" height="20" rx="4" fill="#2563eb" stroke="#0f172a"/>
+    <text x="32" y="215" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">stream (up)</text>
+  </g>
+
+  </g><!-- end translate(0,40) -->
+</svg>

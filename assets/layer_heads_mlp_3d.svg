@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760">
+  <defs>
+    <linearGradient id="embF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="headF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="mlpF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="outF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="stream" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="4" dy="5" stdDeviation="3" flood-color="#020617" flood-opacity="0.22"/>
+    </filter>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#047857"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="760" fill="#f8fafc"/>
+
+  <text x="550" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">
+    One DistilBERT layer: how Attention and MLP read/write the residual stream
+  </text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" fill="#475569" font-family="Helvetica,Arial,sans-serif">
+    Orange arrows = Attention path  |  Green arrows = MLP path  |  Blue ribbon = residual stream
+  </text>
+
+  <!-- Residual stream (drawn early, interactions drawn later on top) -->
+  <rect x="60" y="390" width="980" height="44" rx="16" fill="#bae6fd" stroke="#0f172a" stroke-width="2"/>
+  <rect x="70" y="400" width="960" height="24" rx="12" fill="url(#stream)" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Label badge for residual -->
+  <rect x="360" y="394" width="380" height="36" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="550" y="418" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">
+    Residual stream  x in R^768 (per token)
+  </text>
+
+  <!-- ========== INPUT EMBEDDINGS ========== -->
+  <g filter="url(#sh)">
+    <polygon points="50,250 90,230 170,230 130,250" fill="#ddd6fe" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="130,250 170,230 170,310 130,330" fill="#5b21b6" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="50" y="250" width="80" height="80" fill="url(#embF)" stroke="#0f172a" stroke-width="2"/>
+    <text x="90" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">Input</text>
+    <text x="90" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">Emb</text>
+  </g>
+  <text x="90" y="360" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">E = E_tok + E_pos</text>
+  <!-- emb writes into residual -->
+  <line x1="90" y1="330" x2="90" y2="390" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <rect x="98" y="350" width="48" height="18" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="122" y="363" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8" font-family="Helvetica,Arial,sans-serif">write</text>
+
+  <!-- flow along residual -->
+  <line x1="160" y1="412" x2="220" y2="412" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrDark)"/>
+
+  <!-- ========== MULTI-HEAD ATTENTION ========== -->
+  <g filter="url(#sh)">
+    <polygon points="230,150 290,120 530,120 470,150" fill="#fef3c7" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="470,150 530,120 530,260 470,290" fill="#b45309" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="230" y="150" width="240" height="140" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+    <text x="350" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Multi-Head Attention</text>
+    <text x="350" y="195" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">12 heads  |  d_head = 64</text>
+    <rect x="250" y="210" width="28" height="22" rx="3" fill="url(#headF)" stroke="#0f172a"/>
+    <rect x="282" y="210" width="28" height="22" rx="3" fill="url(#headF)" stroke="#0f172a"/>
+    <rect x="314" y="210" width="28" height="22" rx="3" fill="url(#headF)" stroke="#0f172a"/>
+    <rect x="346" y="210" width="28" height="22" rx="3" fill="url(#headF)" stroke="#0f172a"/>
+    <rect x="378" y="210" width="28" height="22" rx="3" fill="url(#headF)" stroke="#0f172a"/>
+    <rect x="410" y="210" width="28" height="22" rx="3" fill="url(#headF)" stroke="#0f172a"/>
+    <text x="350" y="255" text-anchor="middle" font-size="10" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">h1..h12 in R^64, then Concat W_O</text>
+    <text x="350" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MHA(x)</text>
+  </g>
+
+  <!-- Attention READ from residual (up arrow) -->
+  <line x1="300" y1="390" x2="300" y2="295" stroke="#c2410c" stroke-width="3.5" marker-end="url(#arrOrange)"/>
+  <rect x="252" y="330" width="44" height="20" rx="4" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="274" y="344" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c" font-family="Helvetica,Arial,sans-serif">READ</text>
+
+  <!-- Attention WRITE back to residual (down arrow into +) -->
+  <line x1="400" y1="295" x2="400" y2="368" stroke="#c2410c" stroke-width="3.5" marker-end="url(#arrOrange)"/>
+  <rect x="410" y="320" width="50" height="20" rx="4" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="435" y="334" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c" font-family="Helvetica,Arial,sans-serif">WRITE</text>
+
+  <!-- Plus after attention on stream -->
+  <circle cx="400" cy="412" r="18" fill="#ffffff" stroke="#c2410c" stroke-width="3"/>
+  <text x="400" y="418" text-anchor="middle" font-size="22" font-weight="700" fill="#c2410c" font-family="Helvetica,Arial,sans-serif">+</text>
+  <rect x="330" y="448" width="140" height="22" rx="4" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="400" y="463" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c" font-family="Helvetica,Arial,sans-serif">x = x + MHA(x)</text>
+
+  <line x1="430" y1="412" x2="560" y2="412" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrDark)"/>
+
+  <!-- ========== MLP ========== -->
+  <g filter="url(#sh)">
+    <polygon points="580,150 640,120 860,120 800,150" fill="#d1fae5" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="800,150 860,120 860,260 800,290" fill="#047857" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="580" y="150" width="220" height="140" fill="url(#mlpF)" stroke="#0f172a" stroke-width="2"/>
+    <text x="690" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">MLP / FFN</text>
+    <text x="690" y="205" text-anchor="middle" font-size="11" fill="#ecfdf5" font-family="Helvetica,Arial,sans-serif">expand -&gt; GELU -&gt; compress</text>
+    <text x="690" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">768 -&gt; 3072 -&gt; 768</text>
+    <text x="690" y="255" text-anchor="middle" font-size="11" fill="#ecfdf5" font-family="Helvetica,Arial,sans-serif">hook post-GELU h in R^3072</text>
+    <text x="690" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">MLP(x)</text>
+  </g>
+
+  <!-- MLP READ from residual -->
+  <line x1="640" y1="390" x2="640" y2="295" stroke="#047857" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+  <rect x="592" y="330" width="44" height="20" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="614" y="344" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">READ</text>
+
+  <!-- MLP WRITE back -->
+  <line x1="740" y1="295" x2="740" y2="368" stroke="#047857" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+  <rect x="750" y="320" width="50" height="20" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="775" y="334" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">WRITE</text>
+
+  <!-- Plus after MLP -->
+  <circle cx="740" cy="412" r="18" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+  <text x="740" y="418" text-anchor="middle" font-size="22" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">+</text>
+  <rect x="670" y="448" width="140" height="22" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="740" y="463" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">x = x + MLP(x)</text>
+
+  <line x1="770" y1="412" x2="900" y2="412" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrDark)"/>
+
+  <!-- ========== LAYER OUT ========== -->
+  <g filter="url(#sh)">
+    <polygon points="920,250 960,230 1040,230 1000,250" fill="#bfdbfe" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="1000,250 1040,230 1040,310 1000,330" fill="#1e40af" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="920" y="250" width="80" height="80" fill="url(#outF)" stroke="#0f172a" stroke-width="2"/>
+    <text x="960" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">Layer</text>
+    <text x="960" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">out</text>
+  </g>
+  <line x1="960" y1="390" x2="960" y2="335" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <rect x="970" y="350" width="48" height="18" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="994" y="363" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8" font-family="Helvetica,Arial,sans-serif">read</text>
+  <text x="960" y="470" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">x_out to next layer</text>
+
+  <!-- Formulas panel -->
+  <rect x="60" y="500" width="480" height="120" rx="10" fill="#fffbeb" stroke="#c2410c" stroke-width="2"/>
+  <text x="80" y="525" font-size="13" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Attention (communication)</text>
+  <text x="80" y="548" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Q = x W_Q ,  K = x W_K ,  V = x W_V</text>
+  <text x="80" y="570" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">head_i = softmax(Q_i K_i^T / sqrt(64)) V_i</text>
+  <text x="80" y="592" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MHA(x) = Concat(head_1..head_12) W_O</text>
+  <text x="80" y="610" font-size="12" font-weight="700" fill="#c2410c" font-family="Helvetica,Arial,sans-serif">Then: x &lt;- LayerNorm(x + MHA(x))</text>
+
+  <rect x="560" y="500" width="480" height="120" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="580" y="525" font-size="13" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MLP (computation)</text>
+  <text x="580" y="548" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">h = GELU(x W_1 + b_1)     h in R^3072</text>
+  <text x="580" y="570" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">MLP(x) = h W_2 + b_2       in R^768</text>
+  <text x="580" y="592" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">Your probes use h (post-GELU neurons)</text>
+  <text x="580" y="610" font-size="12" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">Then: x &lt;- LayerNorm(x + MLP(x))</text>
+
+  <!-- Legend -->
+  <rect x="60" y="640" width="980" height="95" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="80" y="665" font-size="13" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">How to read the arrows</text>
+  <text x="80" y="690" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">1. Residual carries x left -&gt; right.</text>
+  <text x="80" y="710" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">2. Each block READS x from the stream (arrow up), computes, then WRITES a delta back (arrow down into +).</text>
+  <text x="80" y="730" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">3. The + means residual addition: new_x = old_x + block_output. Old information is kept and refined, not replaced.</text>
+</svg>

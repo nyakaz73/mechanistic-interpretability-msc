@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720">
+  <defs>
+    <linearGradient id="stream" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="lin1F" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="hidF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="lin2F" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="geluF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="sh" x="-12%" y="-12%" width="130%" height="130%">
+      <feDropShadow dx="4" dy="5" stdDeviation="3" flood-color="#020617" flood-opacity="0.22"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#059669" flood-opacity="0.6"/>
+    </filter>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#047857"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="720" fill="#f8fafc"/>
+
+  <text x="550" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">
+    MLP / FFN zoom-in (one DistilBERT layer)
+  </text>
+  <text x="550" y="54" text-anchor="middle" font-size="13" fill="#475569" font-family="Helvetica,Arial,sans-serif">
+    A tiny 2-layer network: expand 768 -&gt; 3072, GELU, then compress 3072 -&gt; 768. Probe at post-GELU (green pin).
+  </text>
+
+  <!-- Residual stream -->
+  <rect x="40" y="560" width="1020" height="48" rx="16" fill="#bae6fd" stroke="#0f172a" stroke-width="2"/>
+  <rect x="55" y="570" width="990" height="28" rx="12" fill="url(#stream)" stroke="#0f172a" stroke-width="2"/>
+  <rect x="320" y="564" width="460" height="40" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="550" y="590" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">
+    Residual stream  x in R^768  (per token)
+  </text>
+
+  <!-- READ arrow -->
+  <line x1="160" y1="560" x2="160" y2="470" stroke="#047857" stroke-width="3.5" marker-end="url(#arrG)"/>
+  <rect x="112" y="500" width="50" height="22" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="137" y="516" text-anchor="middle" font-size="12" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">READ</text>
+
+  <!-- ========== Input vector 768 (3D) ========== -->
+  <g filter="url(#sh)">
+    <polygon points="100,380 140,355 220,355 180,380" fill="#bbf7d0" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="180,380 220,355 220,455 180,480" fill="#166534" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="100" y="380" width="80" height="100" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+    <text x="140" y="420" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">input</text>
+    <text x="140" y="442" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">768</text>
+  </g>
+  <text x="140" y="510" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">from residual</text>
+
+  <line x1="220" y1="430" x2="270" y2="430" stroke="#0f172a" stroke-width="3" marker-end="url(#arrD)"/>
+
+  <!-- ========== lin1 ========== -->
+  <g filter="url(#sh)">
+    <polygon points="270,350 310,325 420,325 380,350" fill="#dcfce7" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="380,350 420,325 420,455 380,480" fill="#15803d" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="270" y="350" width="110" height="130" fill="url(#lin1F)" stroke="#0f172a" stroke-width="2"/>
+    <text x="325" y="400" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">lin1</text>
+    <text x="325" y="422" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">W1</text>
+    <text x="325" y="445" text-anchor="middle" font-size="11" fill="#ecfdf5" font-family="Helvetica,Arial,sans-serif">768-&gt;3072</text>
+  </g>
+  <text x="325" y="510" text-anchor="middle" font-size="11" fill="#065f46" font-family="Helvetica,Arial,sans-serif">expand</text>
+
+  <line x1="420" y1="415" x2="470" y2="280" stroke="#0f172a" stroke-width="3" marker-end="url(#arrD)"/>
+
+  <!-- ========== GELU ========== -->
+  <g filter="url(#sh)">
+    <polygon points="460,200 500,178 600,178 560,200" fill="#fef3c7" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="560,200 600,178 600,255 560,277" fill="#b45309" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="460" y="200" width="100" height="77" fill="url(#geluF)" stroke="#0f172a" stroke-width="2"/>
+    <text x="510" y="235" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">GELU</text>
+    <text x="510" y="255" text-anchor="middle" font-size="11" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">nonlinearity</text>
+  </g>
+
+  <line x1="560" y1="238" x2="610" y2="238" stroke="#0f172a" stroke-width="3" marker-end="url(#arrD)"/>
+
+  <!-- ========== Hidden 3072 neurons (wide 3D block) ========== -->
+  <g filter="url(#sh)">
+    <polygon points="610,120 670,85 920,85 860,120" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+    <polygon points="860,120 920,85 920,320 860,355" fill="#047857" stroke="#0f172a" stroke-width="2"/>
+    <rect x="610" y="120" width="250" height="235" fill="url(#hidF)" stroke="#047857" stroke-width="3"/>
+    <text x="735" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">Hidden layer</text>
+    <text x="735" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">3072 neurons</text>
+    <text x="735" y="195" text-anchor="middle" font-size="12" fill="#ecfdf5" font-family="Helvetica,Arial,sans-serif">h = GELU(x W1 + b1)</text>
+
+    <!-- neuron dots grid -->
+    <g opacity="0.95">
+      <circle cx="650" cy="230" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="670" cy="230" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="690" cy="230" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="710" cy="230" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="730" cy="230" r="5" fill="#fbbf24" stroke="#0f172a"/><circle cx="750" cy="230" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="770" cy="230" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="790" cy="230" r="5" fill="#f97316" stroke="#0f172a"/>
+      <circle cx="810" cy="230" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="830" cy="230" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+
+      <circle cx="650" cy="255" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="670" cy="255" r="5" fill="#fbbf24" stroke="#0f172a"/>
+      <circle cx="690" cy="255" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="710" cy="255" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="730" cy="255" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="750" cy="255" r="5" fill="#f97316" stroke="#0f172a"/>
+      <circle cx="770" cy="255" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="790" cy="255" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="810" cy="255" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="830" cy="255" r="5" fill="#fbbf24" stroke="#0f172a"/>
+
+      <circle cx="650" cy="280" r="5" fill="#f97316" stroke="#0f172a"/><circle cx="670" cy="280" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="690" cy="280" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="710" cy="280" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="730" cy="280" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="750" cy="280" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="770" cy="280" r="5" fill="#fbbf24" stroke="#0f172a"/><circle cx="790" cy="280" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="810" cy="280" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="830" cy="280" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+
+      <circle cx="650" cy="305" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="670" cy="305" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="690" cy="305" r="5" fill="#fbbf24" stroke="#0f172a"/><circle cx="710" cy="305" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="730" cy="305" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="750" cy="305" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+      <circle cx="770" cy="305" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="790" cy="305" r="5" fill="#f97316" stroke="#0f172a"/>
+      <circle cx="810" cy="305" r="5" fill="#ecfdf5" stroke="#0f172a"/><circle cx="830" cy="305" r="5" fill="#ecfdf5" stroke="#0f172a"/>
+    </g>
+    <text x="735" y="340" text-anchor="middle" font-size="11" fill="#ecfdf5" font-family="Helvetica,Arial,sans-serif">dots = neurons (sample of 3072)</text>
+  </g>
+
+  <!-- Probe pin P1 -->
+  <g filter="url(#glow)">
+    <circle cx="945" cy="180" r="16" fill="#059669" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="945" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">P1</text>
+  </g>
+  <line x1="929" y1="180" x2="900" y2="200" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
+  <rect x="960" y="155" width="120" height="55" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="1020" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">PROBE HERE</text>
+  <text x="1020" y="193" text-anchor="middle" font-size="10" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">hook on ffn.lin2</text>
+  <text x="1020" y="207" text-anchor="middle" font-size="10" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">post-GELU h</text>
+
+  <line x1="735" y1="355" x2="735" y2="400" stroke="#0f172a" stroke-width="3" marker-end="url(#arrD)"/>
+
+  <!-- ========== lin2 ========== -->
+  <g filter="url(#sh)">
+    <polygon points="680,400 720,378 830,378 790,400" fill="#dcfce7" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="790,400 830,378 830,500 790,522" fill="#15803d" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="680" y="400" width="110" height="122" fill="url(#lin2F)" stroke="#0f172a" stroke-width="2"/>
+    <text x="735" y="445" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">lin2</text>
+    <text x="735" y="467" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">W2</text>
+    <text x="735" y="490" text-anchor="middle" font-size="11" fill="#ecfdf5" font-family="Helvetica,Arial,sans-serif">3072-&gt;768</text>
+  </g>
+  <text x="735" y="545" text-anchor="middle" font-size="11" fill="#065f46" font-family="Helvetica,Arial,sans-serif">compress</text>
+
+  <line x1="830" y1="460" x2="900" y2="460" stroke="#0f172a" stroke-width="3" marker-end="url(#arrD)"/>
+
+  <!-- ========== Output 768 ========== -->
+  <g filter="url(#sh)">
+    <polygon points="900,410 940,385 1020,385 980,410" fill="#bbf7d0" stroke="#0f172a" stroke-width="1.5"/>
+    <polygon points="980,410 1020,385 1020,485 980,510" fill="#166534" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="900" y="410" width="80" height="100" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+    <text x="940" y="450" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">MLP(x)</text>
+    <text x="940" y="472" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" font-family="Helvetica,Arial,sans-serif">768</text>
+  </g>
+
+  <!-- WRITE back -->
+  <line x1="940" y1="510" x2="940" y2="555" stroke="#047857" stroke-width="3.5" marker-end="url(#arrG)"/>
+  <rect x="952" y="520" width="55" height="22" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="979" y="536" text-anchor="middle" font-size="12" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">WRITE</text>
+
+  <circle cx="940" cy="584" r="16" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+  <text x="940" y="590" text-anchor="middle" font-size="20" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">+</text>
+
+  <!-- Formula box -->
+  <rect x="40" y="80" width="400" height="200" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="60" y="110" font-size="14" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">What the MLP computes</text>
+  <text x="60" y="140" font-size="13" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">1. h_pre = x W1 + b1          (768 -&gt; 3072)</text>
+  <text x="60" y="165" font-size="13" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">2. h = GELU(h_pre)            (3072 neurons)</text>
+  <text x="60" y="190" font-size="13" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">3. MLP(x) = h W2 + b2         (3072 -&gt; 768)</text>
+  <text x="60" y="220" font-size="13" font-weight="700" fill="#047857" font-family="Helvetica,Arial,sans-serif">4. residual: x &lt;- x + MLP(x)</text>
+  <text x="60" y="250" font-size="12" fill="#334155" font-family="Helvetica,Arial,sans-serif">768 = stream width  |  3072 = MLP hidden neurons</text>
+
+  <!-- Legend -->
+  <rect x="40" y="630" width="1020" height="70" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="60" y="655" font-size="13" font-weight="700" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">How to read this</text>
+  <text x="60" y="678" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">
+    Sequential, not parallel: lin1 expands, GELU fires the 3072 units, lin2 writes a 768-d update back into the residual (+).
+  </text>
+  <text x="60" y="696" font-size="12" fill="#0f172a" font-family="Helvetica,Arial,sans-serif">
+    Yellow/orange dots = example neurons firing more/less. Your Pearson/Ridge rankings pick which of the 3072 track confident vs uncertain.
+  </text>
+</svg>
