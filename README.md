@@ -8,16 +8,20 @@ Probing DistilBERT **MLP activations** for linearly decodable information about 
 
 ## Repository layout
 
-| Path | Role |
-|---|---|
-| `dataset.ipynb` | Build and document the BioScope certain / uncertain corpus |
-| `dataset/bioscope_certainty_full.csv` | Full usable labelled table (after preprocessing) |
-| `dataset/bioscope_certainty.csv` | Balanced probing table (equal class counts) |
-| `mlp_confidence_probing.ipynb` | **Main experiment:** MLP hooks, layer sweep, probes, shuffled-label controls |
-| `probing_transformers_playground.ipynb` | **Playground / tutorial** workbook (SST-2 sentiment probing practice) |
-| `requirements.txt` | Python dependencies |
+
+| Path                                    | Role                                                                         |
+| --------------------------------------- | ---------------------------------------------------------------------------- |
+| `dataset.ipynb`                         | Build and document the BioScope certain / uncertain corpus                   |
+| `dataset/bioscope_certainty_full.csv`   | Full usable labelled table (after preprocessing)                             |
+| `dataset/bioscope_certainty.csv`        | Balanced probing table (equal class counts)                                  |
+| `mlp_confidence_probing.ipynb`          | **Main experiment:** MLP hooks, layer sweep, probes, shuffled-label controls |
+| `probing_transformers_playground.ipynb` | **Playground / tutorial** workbook (SST-2 sentiment probing practice)        |
+| `requirements.txt`                      | Python dependencies                                                          |
+
 
 ---
+
+
 
 ## Environment setup
 
@@ -32,17 +36,23 @@ Open notebooks from the **repository root** so relative paths such as `dataset/b
 
 ---
 
+
+
 ## Dataset documentation
+
+
 
 ### Source
 
 The primary corpus is **[BioScope](https://rgai.inf.u-szeged.hu/node/105)** (Vincze et al., 2008), a public biomedical annotation set. Sentences come from:
 
-| BioScope part | File | Used? |
-|---|---|---|
-| Abstract | `abstracts.xml` | Yes |
-| Paper | `full_papers.xml` | Yes |
-| Medical text | `clinical_records_anon.xml` | No (anonymised to `*`) |
+
+| BioScope part | File                        | Used?                  |
+| ------------- | --------------------------- | ---------------------- |
+| Abstract      | `abstracts.xml`             | Yes                    |
+| Paper         | `full_papers.xml`           | Yes                    |
+| Medical text  | `clinical_records_anon.xml` | No (anonymised to `*`) |
+
 
 The official zip is downloaded and parsed in `dataset.ipynb` (cached under `~/.cache/bioscope`). Hugging Face `bigbio/bioscope` is not used directly because modern `datasets` versions no longer run Hub loading scripts.
 
@@ -55,18 +65,22 @@ Implemented in `dataset.ipynb` in this order:
 1. **Import** all three BioScope sources into a raw table.
 2. **Explore** document mix, medical `*` rows, speculation / negation flags.
 3. **Preprocess**
-   - drop all `Medical text` rows (tokens replaced by `*` in the release);
-   - drop short alphabetic fragments (`MIN_ALPHA = 20` letters) such as headings (`Results`, `Methods`);
-   - map speculation annotations to binary certain / uncertain labels;
-   - undersample `certain` to match `uncertain` for the probing table (`random_state=42`);
-   - write CSV files under `dataset/`.
+  - drop all `Medical text` rows (tokens replaced by `*` in the release);
+  - drop short alphabetic fragments (`MIN_ALPHA = 20` letters) such as headings (`Results`, `Methods`);
+  - map speculation annotations to binary certain / uncertain labels;
+  - undersample `certain` to match `uncertain` for the probing table (`random_state=42`);
+  - write CSV files under `dataset/`.
+
+
 
 ### Number of observations
 
-| Table | File | Rows |
-|---|---|---|
-| Full usable set | `dataset/bioscope_certainty_full.csv` | **14,433** |
-| Balanced probing set | `dataset/bioscope_certainty.csv` | **5,240** |
+
+| Table                | File                                  | Rows       |
+| -------------------- | ------------------------------------- | ---------- |
+| Full usable set      | `dataset/bioscope_certainty_full.csv` | **14,433** |
+| Balanced probing set | `dataset/bioscope_certainty.csv`      | **5,240**  |
+
 
 Raw BioScope before cleaning contains 20,924 sentences (including 6,383 medical `*` rows).
 
@@ -74,33 +88,43 @@ Raw BioScope before cleaning contains 20,924 sentences (including 6,383 medical 
 
 **Full usable set**
 
-| Class | `label` | Count |
-|---|---|---|
-| certain | 1 | 11,813 |
-| uncertain | 0 | 2,620 |
+
+| Class     | `label` | Count  |
+| --------- | ------- | ------ |
+| certain   | 1       | 11,813 |
+| uncertain | 0       | 2,620  |
+
 
 **By document type (full set)**
 
+
 | document_type | certain | uncertain |
-|---|---:|---:|
-| Abstract | 9,758 | 2,101 |
-| Paper | 2,055 | 519 |
+| ------------- | ------- | --------- |
+| Abstract      | 9,758   | 2,101     |
+| Paper         | 2,055   | 519       |
+
 
 **Balanced probing set**
 
-| Class | Count |
-|---|---:|
-| certain | 2,620 |
+
+| Class     | Count |
+| --------- | ----- |
+| certain   | 2,620 |
 | uncertain | 2,620 |
+
+
+
 
 ### Labelling procedure
 
 BioScope does not ship a `certain` / `uncertain` column. It annotates **speculation** and **negation** cues. Binary labels are defined as:
 
-| `label` | `label_name` | Rule |
-|---|---|---|
-| `1` | `certain` | no speculation cue in the sentence |
-| `0` | `uncertain` | at least one speculation cue (e.g. *may*, *suggest*, *indicate that*) |
+
+| `label` | `label_name` | Rule                                                                  |
+| ------- | ------------ | --------------------------------------------------------------------- |
+| `1`     | `certain`    | no speculation cue in the sentence                                    |
+| `0`     | `uncertain`  | at least one speculation cue (e.g. *may*, *suggest*, *indicate that*) |
+
 
 Negation is stored as `has_negation` and does **not** flip the class alone. A negated but non-speculative sentence (e.g. “no induction was detected”) remains `certain`.
 
@@ -117,24 +141,30 @@ Class balance differs by source in the full table (see crosstab above). The bala
 
 ### Examples
 
-**Certain (`label = 1`)**
+**Certain (**`label = 1`**)**
 
 > Induction of NF-KB during monocyte differentiation by HIV type 1 infection.
 
-**Uncertain (`label = 0`)**
+**Uncertain (**`label = 0`**)**
 
 > These results indicate that in monocytic cell lineage, HIV-1 could mimic some differentiation/activation stimuli allowing nuclear NF-KB expression.
 
+
+
 ### Train / validation / test splitting strategy
 
-| Stage | Strategy |
-|---|---|
-| Dataset build (`dataset.ipynb`) | No train/val/test split. Produces full and balanced CSV tables only. |
-| Main probing (`mlp_confidence_probing.ipynb`) | Stratified **train / test** split on the balanced table: `test_size=0.3`, `random_state=42` (`SEED=42`). The same indices are reused across all layers. |
-| Validation set | **Not yet** a separate hold-out fold. Model selection currently uses the stratified test split plus a **shuffled-label control**. |
-| Planned control (lexical leakage) | Future work: document-level and/or cue-held-out splits so speculation markers seen at test time are not all available at training time. |
+
+| Stage                                         | Strategy                                                                                                                                           |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dataset build (`dataset.ipynb`)               | No train/val/test split. Produces full and balanced CSV tables only.cxweds                                                                         |
+| Main probing (`mlp_confidence_probing.ipynb`) | Stratified **train / test** split on the oi; table: `test_size=0.3`, `random_state=42` (`SEED=42`). The same indices are reused across all layers. |
+| Validation set                                | **Not yet** a separate hold-out fold. Model selection currently uses the stratified test split plus a **shuffled-label control**.                  |
+| Planned control (lexical leakage)             | Future work: document-level and/or cue-held-out splits so speculation markers seen at test time are not all available at training time.            |
+
 
 ---
+
+
 
 ## How to build the dataset
 
@@ -149,6 +179,8 @@ Expected outputs:
 
 ---
 
+
+
 ## How to run the main experiment (`mlp_confidence_probing.ipynb`)
 
 This is the dissertation experiment notebook: DistilBERT forward hooks, MLP neuron extraction, layer-wise logistic probes, Pearson / Ridge neuron ranking, and shuffled-label controls.
@@ -156,16 +188,18 @@ This is the dissertation experiment notebook: DistilBERT forward hooks, MLP neur
 1. Complete `dataset.ipynb` so `dataset/bioscope_certainty.csv` exists.
 2. Open `mlp_confidence_probing.ipynb` from the **repo root**.
 3. Run sections in order:
-   - environment / model load (`SEED=42`, DistilBERT);
-   - MLP activation extraction helpers;
-   - qualitative confident vs uncertain comparison;
-   - **Section 6:** load `dataset/bioscope_certainty.csv`;
-   - **Section 7:** batch MLP features + layer sweep (`train_test_split`, `test_size=0.3`);
-   - neuron ranking and validation controls.
+  - environment / model load (`SEED=42`, DistilBERT);
+  - MLP activation extraction helpers;
+  - qualitative confident vs uncertain comparison;
+  - **Section 6:** load `dataset/bioscope_certainty.csv`;
+  - **Section 7:** batch MLP features + layer sweep (`train_test_split`, `test_size=0.3`);
+  - neuron ranking and validation controls.
 
 Hardware: CPU is fine for DistilBERT; Apple Silicon MPS / CUDA speeds up activation extraction over 5,240 sentences.
 
 ---
+
+
 
 ## Playground / tutorial workbook
 
@@ -175,15 +209,19 @@ It teaches probing concepts on **SST-2 sentiment** (GLUE): frozen DistilBERT hid
 
 ---
 
+
+
 ## Suggested reading order
 
-1. `probing_transformers_playground.ipynb` — playground / tutorial  
-2. `dataset.ipynb` — BioScope certain / uncertain corpus  
-3. `mlp_confidence_probing.ipynb` — main MLP certainty probing experiment  
+1. `probing_transformers_playground.ipynb` — playground / tutorial
+2. `dataset.ipynb` — BioScope certain / uncertain corpus
+3. `mlp_confidence_probing.ipynb` — main MLP certainty probing experiment
 
 ---
+
+
 
 ## Citation (dataset)
 
 Vincze, V., Szarvas, G., Farkas, R., Móra, G. and Csirik, J. (2008) ‘The BioScope corpus: biomedical texts annotated for uncertainty, negation and their scopes’, *BMC Bioinformatics*, 9(Suppl 11), S9.  
-Corpus page: https://rgai.inf.u-szeged.hu/node/105
+Corpus page: [https://rgai.inf.u-szeged.hu/node/105](https://rgai.inf.u-szeged.hu/node/105)
